@@ -190,5 +190,10 @@ document.addEventListener('securitypolicyviolation', e => {
   }))).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<style>
+/* 2026-12-05: no light hairlines at the edges while playing (cover image showing through sub-pixel gaps / thin letterbox) */
+.video-wrap:has(iframe) { background: #000 !important; }
+.video-wrap iframe { inset: -2px !important; width: calc(100% + 4px) !important; height: calc(100% + 4px) !important; }
+</style>
 </body>
 </html>
