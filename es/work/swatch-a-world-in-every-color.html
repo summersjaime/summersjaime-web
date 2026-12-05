@@ -158,23 +158,37 @@ document.addEventListener('securitypolicyviolation', e => {
 }
 </style>
 <script>
-/* 2026-12-05: when a Vimeo video ends, go back to the cover instead of Vimeo's "more videos" end screen */
-window.addEventListener('message', e => {
-  if (e.origin !== 'https://player.vimeo.com') return;
-  let d = e.data;
-  if (typeof d === 'string') { try { d = JSON.parse(d); } catch (_) { return; } }
-  if (!d || !d.event) return;
-  const f = Array.from(document.querySelectorAll('.video-wrap iframe')).find(x => x.contentWindow === e.source);
-  if (!f) return;
-  if (d.event === 'ready') {
-    f.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value: 'ended' }), e.origin);
-  } else if (d.event === 'ended') {
+/* 2026-12-05 v2: when a Vimeo video ends, go back to the cover instead of Vimeo's "more videos" end screen (official Vimeo Player API) */
+(function () {
+  let api = null;
+  const loadApi = () => api || (api = new Promise((res, rej) => {
+    if (window.Vimeo && window.Vimeo.Player) return res();
+    const s = document.createElement('script');
+    s.src = 'https://player.vimeo.com/api/player.js'; s.onload = res; s.onerror = rej;
+    document.head.appendChild(s);
+  }));
+  const reset = f => {
+    if (!f.isConnected) return;
     const wrap = f.parentElement;
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     f.remove();
     if (wrap._facade) { wrap.appendChild(wrap._facade); wrap._facade.focus({ preventScroll: true }); }
-  }
-});
+  };
+  const attach = f => {
+    if (f._endWatch) return; f._endWatch = true;
+    loadApi().then(() => {
+      const p = new window.Vimeo.Player(f);
+      let done = false;
+      const end = () => { if (done) return; done = true; p.exitFullscreen().catch(() => {}).finally(() => reset(f)); setTimeout(() => reset(f), 600); };
+      p.on('ended', end);
+      p.on('pause', d => { if (d && d.duration && d.seconds >= d.duration - 0.35) end(); });
+    }).catch(() => {});
+  };
+  document.querySelectorAll('.video-wrap iframe[src*="player.vimeo.com"]').forEach(attach);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
+    if (n.nodeName === 'IFRAME' && /player\.vimeo\.com/.test(n.src)) attach(n);
+  }))).observe(document.body, { childList: true, subtree: true });
+})();
 </script>
 </body>
 </html>
