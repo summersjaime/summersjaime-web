@@ -859,7 +859,27 @@ h3.film-title { margin: 0; }
       </div>
     </article>
 
-    <!-- 04 — Copenhague (52" promo, real commission) -->
+    <!-- 04 — Wear the Afternoon (fashion spec) -->
+    <article class="slide">
+      <div class="video-wrap" data-vimeo="1252930753" data-still data-bg="../stills/wearafternoon.jpg">
+        <div class="video-placeholder">
+          <div class="play-ring"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <span class="video-note">Video pending</span>
+        </div>
+      </div>
+      <div class="film-caption">
+        <h3 class="film-title">Wear the Afternoon</h3>
+        <div class="film-meta">
+          <span class="meta spec">Spec</span>
+          <span class="meta">Dir. <strong>Jaime Summers</strong></span>
+          <span class="meta">20"</span>
+          <span class="meta">2026</span>
+        </div>
+        <a class="case-link" href="work/wear-the-afternoon.html">Cómo se hizo &rarr;</a>
+      </div>
+    </article>
+
+    <!-- 05 — Copenhague (52" promo, real commission) -->
     <article class="slide">
       <div class="video-wrap" data-vimeo="1243720591" data-still data-bg="../stills/copenhague.jpg">
         <!-- Video: add data-youtube="VIDEO_ID" to the .video-wrap above; the player replaces the placeholder. -->
@@ -1723,7 +1743,7 @@ document.querySelectorAll('#work').forEach(section => {
   #work .film-meta { flex-wrap: wrap; gap: 0.5rem 1.25rem; }
   #work .reel-index-wrap { max-width: min(calc(100vw - 5rem), 1100px); margin-top: 2.25rem; }
   #work .reel-index { gap: 1.25rem; }
-  #work .reel-index li { flex-basis: 240px; }
+  #work .reel-index li { flex-basis: max(200px, calc((min(100vw - 5rem, 1100px) - 5rem) / 5)); }
   #work .reel-index .ri-title { font-size: 1.25rem; }
   #work .reel-index .ri-num { font-size: 0.7rem; }
 }
