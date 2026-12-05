@@ -119,7 +119,7 @@ document.querySelectorAll('.video-wrap[data-vimeo]').forEach(wrap => {
     f.src = 'https://player.vimeo.com/video/' + id + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1&playsinline=1&color=c4a062';
     f.title = btn.getAttribute('aria-label').replace(/^\S+ /, '');
     f.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write'; f.allowFullscreen = true;
-    btn.remove(); wrap.appendChild(f); f.focus();
+    wrap._facade = btn; btn.remove(); wrap.appendChild(f); f.focus();
   });
 });
 document.addEventListener('securitypolicyviolation', e => {
@@ -130,6 +130,50 @@ document.addEventListener('securitypolicyviolation', e => {
     a.innerHTML = '<span class="play-ring"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span><span class="video-note">Watch on Vimeo &#8599;</span>';
     f.remove(); wrap.appendChild(a);
   });
+});
+</script>
+<style>
+/* 2026-12-05: phone in landscape (short screens). Nav scrolls away, compact hero, video fits the screen height, caption under the video */
+@media (orientation: landscape) and (max-height: 500px) {
+  nav { position: absolute; padding: 0.75rem max(1.5rem, env(safe-area-inset-right)) 0.75rem max(1.5rem, env(safe-area-inset-left)); }
+  .nav-name { font-size: 1.1rem; }
+  .hero { padding: 4.25rem max(1.5rem, env(safe-area-inset-right)) 1.5rem max(1.5rem, env(safe-area-inset-left)); }
+  .hero-kicker { margin-bottom: 0.75rem; }
+  .hero-title { font-size: min(9.5vw, 17svh); }
+  .hero-foot { margin-top: 1rem; }
+  .hero-scroll { display: none; }
+  #work .slide { padding: 0 max(1.5rem, env(safe-area-inset-left)); }
+  #work .video-wrap, #work .film-caption, .mo-panel { width: min(calc(100vw - 3rem), calc((100svh - 1.5rem) * 16 / 9)) !important; max-width: none !important; }
+  #work .video-wrap::after { display: none; }
+  #work .film-caption { position: static; transform: none; margin: 1rem auto 0; padding: 0; grid-template-columns: 1fr; gap: 0.5rem; }
+  #work .slide:has(iframe) .film-caption { opacity: 1; pointer-events: auto; }
+  #work .film-title { text-shadow: none; }
+  #work .reel-index-wrap { max-width: calc(100vw - 6rem); margin-top: 1.5rem; }
+  #work .reel-index li { flex-basis: 170px; }
+  #work .reel-index .ri-title { font-size: 1.05rem; }
+  .mo-sec { grid-template-columns: 1fr; gap: 0.6rem; }
+  body:has(main.case) nav { position: relative; }
+  .case { padding-top: 1.5rem; padding-left: max(1.5rem, env(safe-area-inset-left)); padding-right: max(1.5rem, env(safe-area-inset-right)); }
+  .case .video-wrap { width: min(100%, calc((100svh - 1.5rem) * 16 / 9)); margin-left: auto; margin-right: auto; }
+}
+</style>
+<script>
+/* 2026-12-05: when a Vimeo video ends, go back to the cover instead of Vimeo's "more videos" end screen */
+window.addEventListener('message', e => {
+  if (e.origin !== 'https://player.vimeo.com') return;
+  let d = e.data;
+  if (typeof d === 'string') { try { d = JSON.parse(d); } catch (_) { return; } }
+  if (!d || !d.event) return;
+  const f = Array.from(document.querySelectorAll('.video-wrap iframe')).find(x => x.contentWindow === e.source);
+  if (!f) return;
+  if (d.event === 'ready') {
+    f.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value: 'ended' }), e.origin);
+  } else if (d.event === 'ended') {
+    const wrap = f.parentElement;
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    f.remove();
+    if (wrap._facade) { wrap.appendChild(wrap._facade); wrap._facade.focus({ preventScroll: true }); }
+  }
 });
 </script>
 </body>
