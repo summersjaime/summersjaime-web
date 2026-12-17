@@ -100,7 +100,9 @@ nav {
   background: linear-gradient(to bottom, rgba(13,11,8,0.92) 0%, rgba(13,11,8,0) 100%);
   transition: background 0.3s;
 }
-nav.solid { background: rgba(13,11,8,0.97); }
+nav.solid { background: #0d0b08; }
+/* Cover the strip behind the iPhone status bar so content never shows above the nav */
+nav::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: env(safe-area-inset-top, 0px); background: #0d0b08; pointer-events: none; }
 .nav-name {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 1.1rem;
@@ -1374,9 +1376,10 @@ img[data-src] { visibility: hidden; }
 
 <script>
 const nav = document.getElementById('main-nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('solid', window.scrollY > 80);
-}, { passive: true });
+const setNavSolid = () => nav.classList.toggle('solid', window.scrollY > 10);
+window.addEventListener('scroll', setNavSolid, { passive: true });
+window.addEventListener('pageshow', setNavSolid);
+setNavSolid();
 
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => {
