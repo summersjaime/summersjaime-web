@@ -1953,8 +1953,8 @@ document.querySelectorAll('#work').forEach(section => {
 <style>
 /* 2026-12-17 v2: videos play WITH sound. The Vimeo player waits, invisible, under the cover; the tap lands on the player itself (Safari/iPhone only allow sound when the tap happens inside the player). The cover stays until the first frame is really playing. */
 .video-wrap iframe.vp-idle { opacity: 0; }
-.video-wrap.vp-ready .video-facade { pointer-events: none; }
-.video-wrap.vp-ready:hover .video-facade { background: rgba(13,11,8,0.05); }
+.video-wrap.vp-armed .video-facade { pointer-events: none; }
+.video-wrap.vp-armed:hover .video-facade { background: rgba(13,11,8,0.05); }
 .video-wrap.vp-starting .play-ring { animation: vp-pulse 0.9s ease-in-out infinite alternate; }
 @keyframes vp-pulse { to { opacity: 0.35; } }
 </style>
@@ -1983,9 +1983,13 @@ document.querySelectorAll('#work').forEach(section => {
     f.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write';
     f.allowFullscreen = true;
     f.tabIndex = -1;
-    wrap.insertBefore(f, btn);
     const rec = { wrap, p: null, active: false, stop: () => {} };
     all.push(rec);
+    wrap.insertBefore(f, btn);
+    // From now on every tap goes to the Vimeo player itself (never to an autoplay copy, which iPhone mutes)
+    wrap.classList.add('vp-armed');
+    let wantPlay = false;
+    const giveUp = setTimeout(() => { if (rec.p) return; f.remove(); wrap.classList.remove('vp-armed'); all.splice(all.indexOf(rec), 1); }, 10000);
     let fallback = null;
     // Show the player only once a real frame is playing (no Vimeo thumbnail or spinner flash)
     const show = () => {
@@ -2005,8 +2009,8 @@ document.querySelectorAll('#work').forEach(section => {
     // Keyboard (Enter on the cover button) or a click before the player is ready
     wrap.addEventListener('click', e => {
       if (!btn.contains(e.target) || !f.isConnected) return;
-      if (rec.p) { e.stopImmediatePropagation(); rec.p.play().catch(() => {}); }
-      else { f.remove(); wrap.classList.remove('vp-ready'); all.splice(all.indexOf(rec), 1); } // old path: player with autoplay
+      e.stopImmediatePropagation();
+      if (rec.p) rec.p.play().catch(() => {}); else wantPlay = true;
     }, true);
     loadApi().then(() => {
       const p = new window.Vimeo.Player(f);
@@ -2029,7 +2033,7 @@ document.querySelectorAll('#work').forEach(section => {
       const end = () => { p.exitFullscreen().catch(() => {}).finally(reset); };
       p.on('ended', end);
       p.on('pause', d => { if (d && d.duration && d.seconds >= d.duration - 0.35) end(); });
-      p.ready().then(() => { if (!f.isConnected) return; rec.p = p; wrap.classList.add('vp-ready'); });
+      p.ready().then(() => { if (!f.isConnected) return; clearTimeout(giveUp); rec.p = p; wrap.classList.add('vp-ready'); if (wantPlay) p.play().catch(() => {}); });
     }).catch(() => {});
   };
   // Swiping or clicking to another piece stops the one that was playing
@@ -2050,8 +2054,7 @@ document.querySelectorAll('#work').forEach(section => {
     }), { threshold: 0.15 });
     document.querySelectorAll('.video-wrap[data-vimeo]').forEach(w => io.observe(w));
   };
-  const idle = window.requestIdleCallback || (fn => setTimeout(fn, 200));
-  if (document.readyState === 'complete') idle(start); else window.addEventListener('load', () => idle(start));
+  start(); // right away: a tap that arrives before the player exists would start a muted copy on iPhone
 })();
 </script>
 </body>
