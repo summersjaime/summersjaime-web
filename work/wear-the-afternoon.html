@@ -145,7 +145,7 @@ document.addEventListener('securitypolicyviolation', e => {
   #work .video-wrap, #work .film-caption, .mo-panel { width: min(calc(100vw - 3rem), calc((100svh - 1.5rem) * 16 / 9)) !important; max-width: none !important; }
   #work .video-wrap::after { display: none; }
   #work .film-caption { position: static; transform: none; margin: 1rem auto 0; padding: 0; grid-template-columns: 1fr; gap: 0.5rem; }
-  #work .slide:has(iframe:not(.vp-idle)) .film-caption { opacity: 1; pointer-events: auto; }
+  #work .slide:has(iframe) .film-caption { opacity: 1; pointer-events: auto; }
   #work .film-title { text-shadow: none; }
   #work .reel-index-wrap { max-width: calc(100vw - 6rem); margin-top: 1.5rem; }
   #work .reel-index li { flex-basis: 170px; }
@@ -174,7 +174,7 @@ document.addEventListener('securitypolicyviolation', e => {
     if (wrap._facade) { wrap.appendChild(wrap._facade); wrap._facade.focus({ preventScroll: true }); }
   };
   const attach = f => {
-    if (f._endWatch || f.classList.contains('vp')) return; f._endWatch = true;
+    if (f._endWatch) return; f._endWatch = true;
     loadApi().then(() => {
       const p = new window.Vimeo.Player(f);
       let done = false;
@@ -191,7 +191,7 @@ document.addEventListener('securitypolicyviolation', e => {
 </script>
 <style>
 /* 2026-12-05: no light hairlines at the edges while playing (cover image showing through sub-pixel gaps / thin letterbox) */
-.video-wrap:has(iframe:not(.vp-idle)) { background: #000 !important; }
+.video-wrap:has(iframe) { background: #000 !important; }
 .video-wrap iframe { inset: -2px !important; width: calc(100% + 4px) !important; height: calc(100% + 4px) !important; }
 </style>
 <script>
@@ -208,78 +208,6 @@ document.addEventListener('securitypolicyviolation', e => {
   var idle = function () { (window.requestIdleCallback || setTimeout)(go, 1000); };
   if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
   a.addEventListener('pointerdown', go, { once: true });
-})();
-</script>
-<style>
-/* 2026-12-17: videos play WITH sound. The Vimeo player waits, invisible, under the cover; the tap lands on the player itself (Safari/iPhone only allow sound when the tap happens inside the player) */
-.video-wrap iframe.vp-idle { opacity: 0; }
-.video-wrap.vp-ready .video-facade { pointer-events: none; }
-.video-wrap.vp-ready:hover .video-facade { background: rgba(13,11,8,0.05); }
-</style>
-<script>
-(function () {
-  if (!('IntersectionObserver' in window)) return;
-  let api = null;
-  const loadApi = () => api || (api = new Promise((res, rej) => {
-    if (window.Vimeo && window.Vimeo.Player) return res();
-    const s = document.createElement('script');
-    s.src = 'https://player.vimeo.com/api/player.js'; s.onload = res; s.onerror = rej;
-    document.head.appendChild(s);
-  }));
-  const prep = wrap => {
-    if (wrap._vp) return;
-    const btn = wrap.querySelector('button.video-facade');
-    const id = (wrap.dataset.vimeo || '').trim();
-    if (!btn || !/^\d{6,12}$/.test(id) || wrap.querySelector('iframe')) return;
-    wrap._vp = true;
-    const f = document.createElement('iframe');
-    f.className = 'vp vp-idle';
-    f.src = 'https://player.vimeo.com/video/' + id + '?title=0&byline=0&portrait=0&dnt=1&playsinline=1&quality=1080p&color=c4a062';
-    f.title = (btn.getAttribute('aria-label') || '').replace(/^\S+ /, '') || 'Video';
-    f.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write';
-    f.allowFullscreen = true;
-    f.tabIndex = -1;
-    wrap.insertBefore(f, btn);
-    // Keyboard (Enter on the cover button) or a click before the player is ready
-    wrap.addEventListener('click', e => {
-      if (!btn.contains(e.target) || !f.isConnected) return;
-      if (wrap._p) { e.stopImmediatePropagation(); show(); wrap._p.play().catch(() => {}); }
-      else { f.remove(); wrap.classList.remove('vp-ready'); } // old path: player with autoplay
-    }, true);
-    const show = () => {
-      if (!f.classList.contains('vp-idle')) return;
-      f.classList.remove('vp-idle'); f.tabIndex = 0;
-      wrap._facade = btn; btn.remove();
-    };
-    const hide = () => {
-      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-      f.classList.add('vp-idle'); f.tabIndex = -1;
-      if (!btn.isConnected) wrap.appendChild(btn);
-    };
-    loadApi().then(() => {
-      const p = new window.Vimeo.Player(f);
-      let ending = false;
-      const end = () => {
-        if (ending) return; ending = true;
-        p.exitFullscreen().catch(() => {}).finally(() => {
-          hide();
-          p.unload().catch(() => {}).finally(() => { ending = false; });
-        });
-      };
-      p.on('play', show);
-      p.on('ended', end);
-      p.on('pause', d => { if (d && d.duration && d.seconds >= d.duration - 0.35) end(); });
-      p.ready().then(() => { if (!f.isConnected) return; wrap._p = p; wrap.classList.add('vp-ready'); });
-    }).catch(() => {});
-  };
-  const start = () => {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { io.unobserve(e.target); prep(e.target); }
-    }), { threshold: 0.15 });
-    document.querySelectorAll('.video-wrap[data-vimeo]').forEach(w => io.observe(w));
-  };
-  const idle = window.requestIdleCallback || (fn => setTimeout(fn, 200));
-  if (document.readyState === 'complete') idle(start); else window.addEventListener('load', () => idle(start));
 })();
 </script>
 </body>
