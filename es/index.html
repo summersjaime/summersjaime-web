@@ -1769,9 +1769,9 @@ document.querySelectorAll('#work').forEach(section => {
   #work .reel-arrow { top: calc((100vw - 5rem) * 9 / 32); }
   #work .slide { position: relative; }
   #work .video-wrap::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(to top, rgba(13,11,8,0.88), rgba(13,11,8,0)); pointer-events: none; }
-  #work .video-wrap:has(iframe)::after { display: none; }
+  #work .video-wrap:has(iframe:not(.vp-idle))::after { display: none; }
   #work .film-caption { position: absolute; left: 50%; transform: translateX(-50%); bottom: 2rem; width: calc(min(calc(100vw - 5rem), calc((100svh - 5rem) * 16 / 9)) - 4.5rem) !important; margin: 0; z-index: 5; grid-template-columns: 1fr; gap: 0.7rem; transition: opacity 0.3s; }
-  #work .slide:has(iframe) .film-caption { opacity: 0; pointer-events: none; }
+  #work .slide:has(iframe:not(.vp-idle)) .film-caption { opacity: 0; pointer-events: none; }
   #work .film-title { text-shadow: 0 1px 14px rgba(0,0,0,0.7); }
   #work .film-meta { flex-wrap: wrap; gap: 0.5rem 1.25rem; }
   #work .reel-index-wrap { max-width: min(calc(100vw - 5rem), 1100px); margin-top: 2.25rem; }
@@ -1885,7 +1885,7 @@ document.querySelectorAll('#work').forEach(section => {
   #work .video-wrap, #work .film-caption, .mo-panel { width: min(calc(100vw - 3rem), calc((100svh - 1.5rem) * 16 / 9)) !important; max-width: none !important; }
   #work .video-wrap::after { display: none; }
   #work .film-caption { position: static; transform: none; margin: 1rem auto 0; padding: 0; grid-template-columns: 1fr; gap: 0.5rem; }
-  #work .slide:has(iframe) .film-caption { opacity: 1; pointer-events: auto; }
+  #work .slide:has(iframe:not(.vp-idle)) .film-caption { opacity: 1; pointer-events: auto; }
   #work .film-title { text-shadow: none; }
   #work .reel-index-wrap { max-width: calc(100vw - 6rem); margin-top: 1.5rem; }
   #work .reel-index li { flex-basis: 170px; }
@@ -1914,7 +1914,7 @@ document.querySelectorAll('#work').forEach(section => {
     if (wrap._facade) { wrap.appendChild(wrap._facade); wrap._facade.focus({ preventScroll: true }); }
   };
   const attach = f => {
-    if (f._endWatch) return; f._endWatch = true;
+    if (f._endWatch || f.classList.contains('vp')) return; f._endWatch = true;
     loadApi().then(() => {
       const p = new window.Vimeo.Player(f);
       let done = false;
@@ -1931,7 +1931,7 @@ document.querySelectorAll('#work').forEach(section => {
 </script>
 <style>
 /* 2026-12-05: no light hairlines at the edges while playing (cover image showing through sub-pixel gaps / thin letterbox) */
-.video-wrap:has(iframe) { background: #000 !important; }
+.video-wrap:has(iframe:not(.vp-idle)) { background: #000 !important; }
 .video-wrap iframe { inset: -2px !important; width: calc(100% + 4px) !important; height: calc(100% + 4px) !important; }
 </style>
 <script>
@@ -1948,6 +1948,122 @@ document.querySelectorAll('#work').forEach(section => {
   var idle = function () { (window.requestIdleCallback || setTimeout)(go, 1000); };
   if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
   a.addEventListener('pointerdown', go, { once: true });
+})();
+</script>
+<style>
+/* 2026-12-17 v2: videos play WITH sound. The Vimeo player waits, invisible, under the cover; the tap lands on the player itself (Safari/iPhone only allow sound when the tap happens inside the player). The cover stays until the first frame is really playing. */
+.video-wrap iframe.vp-idle { opacity: 0; }
+.video-wrap.vp-armed .video-facade { pointer-events: none; }
+.video-wrap.vp-armed:hover .video-facade { background: rgba(13,11,8,0.05); }
+.video-wrap.vp-starting .play-ring { animation: vp-pulse 0.9s ease-in-out infinite alternate; }
+@keyframes vp-pulse { to { opacity: 0.35; } }
+</style>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  let api = null;
+  const loadApi = () => api || (api = new Promise((res, rej) => {
+    if (window.Vimeo && window.Vimeo.Player) return res();
+    const s = document.createElement('script');
+    s.src = 'https://player.vimeo.com/api/player.js'; s.onload = res; s.onerror = rej;
+    document.head.appendChild(s);
+  }));
+  const all = [];
+  const stopOthers = me => all.forEach(o => { if (o !== me) o.stop(); });
+  const prep = wrap => {
+    if (wrap._vp) return;
+    const btn = wrap.querySelector('button.video-facade');
+    const id = (wrap.dataset.vimeo || '').trim();
+    if (!btn || !/^\d{6,12}$/.test(id) || wrap.querySelector('iframe')) return;
+    wrap._vp = true;
+    const f = document.createElement('iframe');
+    f.className = 'vp vp-idle';
+    f.src = 'https://player.vimeo.com/video/' + id + '?title=0&byline=0&portrait=0&dnt=1&playsinline=1&quality=1080p&color=c4a062';
+    f.title = (btn.getAttribute('aria-label') || '').replace(/^\S+ /, '') || 'Video';
+    f.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write';
+    f.allowFullscreen = true;
+    f.tabIndex = -1;
+    const rec = { wrap, p: null, active: false, stop: () => {} };
+    all.push(rec);
+    wrap.insertBefore(f, btn);
+    // From now on every tap goes to the Vimeo player itself (never to an autoplay copy, which iPhone mutes)
+    wrap.classList.add('vp-armed');
+    let wantPlay = false;
+    const giveUp = setTimeout(() => { if (rec.p) return; f.remove(); wrap.classList.remove('vp-armed'); all.splice(all.indexOf(rec), 1); }, 10000);
+    let fallback = null;
+    // Show the player only once a real frame is playing (no Vimeo thumbnail or spinner flash)
+    const show = () => {
+      clearTimeout(fallback);
+      wrap.classList.remove('vp-starting');
+      if (!f.classList.contains('vp-idle')) return;
+      f.classList.remove('vp-idle'); f.tabIndex = 0;
+      wrap._facade = btn; btn.remove();
+    };
+    const hide = () => {
+      clearTimeout(fallback);
+      wrap.classList.remove('vp-starting');
+      if (document.fullscreenElement && document.fullscreenElement === f) document.exitFullscreen().catch(() => {});
+      f.classList.add('vp-idle'); f.tabIndex = -1;
+      if (!btn.isConnected) wrap.appendChild(btn);
+    };
+    // Keyboard (Enter on the cover button) or a click before the player is ready
+    wrap.addEventListener('click', e => {
+      if (!btn.contains(e.target) || !f.isConnected) return;
+      e.stopImmediatePropagation();
+      if (rec.p) rec.p.play().catch(() => {}); else wantPlay = true;
+    }, true);
+    loadApi().then(() => {
+      const p = new window.Vimeo.Player(f);
+      let ending = false;
+      const reset = () => {
+        if (ending) return; ending = true; rec.active = false;
+        hide();
+        p.unload().catch(() => {}).finally(() => { ending = false; });
+      };
+      rec.stop = () => { if (!rec.active) return; p.pause().catch(() => {}); reset(); };
+      p.on('play', () => {
+        rec.active = true;
+        stopOthers(rec);
+        if (f.classList.contains('vp-idle')) {
+          wrap.classList.add('vp-starting');
+          clearTimeout(fallback); fallback = setTimeout(show, 4000);
+        }
+      });
+      p.on('timeupdate', d => { if (rec.active && d && d.seconds > 0.05) show(); });
+      const end = () => { p.exitFullscreen().catch(() => {}).finally(reset); };
+      p.on('ended', end);
+      p.on('pause', d => { if (d && d.duration && d.seconds >= d.duration - 0.35) end(); });
+      p.ready().then(() => { if (!f.isConnected) return; clearTimeout(giveUp); rec.p = p; wrap.classList.add('vp-ready'); if (wantPlay) p.play().catch(() => {}); });
+    }).catch(() => {});
+  };
+  // Swiping or clicking to another piece stops the one that was playing.
+  // The players of the current piece and its neighbours load ahead, so a tap on a new piece always lands on a ready player.
+  document.querySelectorAll('#work .reel').forEach(track => {
+    const slides = [...track.querySelectorAll('.slide')];
+    const wrapOf = i => slides[i] && slides[i].querySelector('.video-wrap[data-vimeo]');
+    const near = i => [i, i + 1, i - 1].forEach(j => { const w = wrapOf(j); if (w) prep(w); });
+    const cur = () => Math.round(track.scrollLeft / track.clientWidth);
+    let t = null;
+    track.addEventListener('scroll', () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        const i = cur(), s = slides[i];
+        all.forEach(o => { if (o.active && !(s && s.contains(o.wrap))) o.stop(); });
+        near(i);
+      }, 120);
+    }, { passive: true });
+    // Thumbnails: load the chosen piece as soon as it is clicked, before the slide arrives
+    document.querySelectorAll('#work .reel-index button').forEach((b, i) => b.addEventListener('click', () => near(i)));
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); near(cur()); } }, { rootMargin: '300px 0px' });
+    io.observe(track);
+  });
+  const start = () => {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { io.unobserve(e.target); prep(e.target); }
+    }), { threshold: 0.15 });
+    document.querySelectorAll('.video-wrap[data-vimeo]').forEach(w => io.observe(w));
+  };
+  start(); // right away: a tap that arrives before the player exists would start a muted copy on iPhone
 })();
 </script>
 </body>
