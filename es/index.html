@@ -55,6 +55,7 @@
   ]
 }
 </script>
+<link rel="preload" as="image" href="../stills/swatch.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap">
@@ -743,6 +744,7 @@ h3.film-title { margin: 0; }
 </style>
 <style>
 .lang-switch { color: var(--gold) !important; }
+img[data-src] { visibility: hidden; }
 </style>
 <style id="hero-fit">.hero{justify-content:center}.hero-title{max-width:none}@media (max-width:700px){.hero-title{font-size:min(3.2rem,13vw)}}</style>
 <style>#main-nav a{white-space:nowrap}@media (max-width:420px){#main-nav .nav-links{gap:0.5rem}#main-nav .nav-links a{letter-spacing:0.04em}}</style>
@@ -1001,36 +1003,36 @@ h3.film-title { margin: 0; }
   <div class="section-head"><h2 class="s-label">Música y sonido para</h2><span class="s-rule"></span></div>
   <div class="marquee" aria-label="Marcas">
     <ul class="marquee-track">
-      <li class="brand-item"><img fetchpriority="low" src="../brands/cocacola.svg" style="--h:25" alt="Coca-Cola" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/netflix.svg" style="--h:42" alt="Netflix" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/ikea.svg" style="--h:24" alt="IKEA" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/audi.svg" style="--h:25" alt="Audi" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/universalmusic.png" style="--h:37" alt="Universal Music" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/warnermusic.png" style="--h:25" alt="Warner Music" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/renault.svg" style="--h:42" alt="Renault" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/aldi.png" style="--h:36" alt="ALDI" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/fanta.png" style="--h:34" alt="Fanta" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/elcorteingles.png" style="--h:22" alt="El Corte Inglés" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/iberia.svg" style="--h:37" alt="Iberia" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/purina.png" style="--h:18" alt="Purina" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/universalpublishing.png" style="--h:26" alt="Universal Publishing" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/smart.svg" style="--h:37" alt="Smart" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/correos.svg" style="--h:25" alt="Correos" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/loteria.png" style="--h:34" alt="Lotería de Navidad" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/aquarius.png" style="--h:39" alt="Aquarius" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/masmovil.png" style="--h:20" alt="MásMóvil" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/campofrio.png" style="--h:31" alt="Campofrío" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/santalucia.png" style="--h:21" alt="Santa Lucía" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/ilunion.png" style="--h:23" alt="Ilunion" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/ministeriovivienda.png" style="--h:32" alt="Ministerio de Vivienda" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/icm.png" style="--h:21" alt="Institut de Ciències del Mar" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/icmyoung.png" style="--h:34" alt="ICM Young Researchers" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/multiopticas.png" style="--h:29" alt="Multiópticas" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/royalbliss.png" style="--h:39" alt="Royal Bliss" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/brooklynfitboxing.png" style="--h:29" alt="Brooklyn Fitboxing" decoding="async"></li>
-      <li class="brand-item"><img fetchpriority="low" src="../brands/fluge.png" style="--h:25" alt="Fluge Audiovisuales" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/cocacola.svg" style="--h:25" alt="Coca-Cola" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/netflix.svg" style="--h:42" alt="Netflix" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/ikea.svg" style="--h:24" alt="IKEA" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/audi.svg" style="--h:25" alt="Audi" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/universalmusic.png" style="--h:37" alt="Universal Music" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/warnermusic.png" style="--h:25" alt="Warner Music" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/renault.svg" style="--h:42" alt="Renault" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/aldi.png" style="--h:36" alt="ALDI" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/fanta.png" style="--h:34" alt="Fanta" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/elcorteingles.png" style="--h:22" alt="El Corte Inglés" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/iberia.svg" style="--h:37" alt="Iberia" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/purina.png" style="--h:18" alt="Purina" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/universalpublishing.png" style="--h:26" alt="Universal Publishing" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/smart.svg" style="--h:37" alt="Smart" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/correos.svg" style="--h:25" alt="Correos" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/loteria.png" style="--h:34" alt="Lotería de Navidad" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/aquarius.png" style="--h:39" alt="Aquarius" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/masmovil.png" style="--h:20" alt="MásMóvil" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/campofrio.png" style="--h:31" alt="Campofrío" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/santalucia.png" style="--h:21" alt="Santa Lucía" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/ilunion.png" style="--h:23" alt="Ilunion" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/ministeriovivienda.png" style="--h:32" alt="Ministerio de Vivienda" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/icm.png" style="--h:21" alt="Institut de Ciències del Mar" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/icmyoung.png" style="--h:34" alt="ICM Young Researchers" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/multiopticas.png" style="--h:29" alt="Multiópticas" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/royalbliss.png" style="--h:39" alt="Royal Bliss" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/brooklynfitboxing.png" style="--h:29" alt="Brooklyn Fitboxing" decoding="async"></li>
+      <li class="brand-item"><img data-src="../brands/fluge.png" style="--h:25" alt="Fluge Audiovisuales" decoding="async"></li>
       <!-- duplicate for a seamless loop -->
-      <li class="marquee-dup" aria-hidden="true"><ul class="marquee-inner"><li class="brand-item"><img fetchpriority="low" src="../brands/cocacola.svg" style="--h:25" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/netflix.svg" style="--h:42" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/ikea.svg" style="--h:24" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/audi.svg" style="--h:25" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/universalmusic.png" style="--h:37" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/warnermusic.png" style="--h:25" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/renault.svg" style="--h:42" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/aldi.png" style="--h:36" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/fanta.png" style="--h:34" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/elcorteingles.png" style="--h:22" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/iberia.svg" style="--h:37" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/purina.png" style="--h:18" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/universalpublishing.png" style="--h:26" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/smart.svg" style="--h:37" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/correos.svg" style="--h:25" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/loteria.png" style="--h:34" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/aquarius.png" style="--h:39" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/masmovil.png" style="--h:20" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/campofrio.png" style="--h:31" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/santalucia.png" style="--h:21" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/ilunion.png" style="--h:23" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/ministeriovivienda.png" style="--h:32" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/icm.png" style="--h:21" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/icmyoung.png" style="--h:34" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/multiopticas.png" style="--h:29" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/royalbliss.png" style="--h:39" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/brooklynfitboxing.png" style="--h:29" alt="" decoding="async"></li><li class="brand-item"><img fetchpriority="low" src="../brands/fluge.png" style="--h:25" alt="" decoding="async"></li></ul></li>
+      <li class="marquee-dup" aria-hidden="true"><ul class="marquee-inner"><li class="brand-item"><img data-src="../brands/cocacola.svg" style="--h:25" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/netflix.svg" style="--h:42" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/ikea.svg" style="--h:24" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/audi.svg" style="--h:25" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/universalmusic.png" style="--h:37" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/warnermusic.png" style="--h:25" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/renault.svg" style="--h:42" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/aldi.png" style="--h:36" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/fanta.png" style="--h:34" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/elcorteingles.png" style="--h:22" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/iberia.svg" style="--h:37" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/purina.png" style="--h:18" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/universalpublishing.png" style="--h:26" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/smart.svg" style="--h:37" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/correos.svg" style="--h:25" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/loteria.png" style="--h:34" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/aquarius.png" style="--h:39" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/masmovil.png" style="--h:20" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/campofrio.png" style="--h:31" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/santalucia.png" style="--h:21" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/ilunion.png" style="--h:23" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/ministeriovivienda.png" style="--h:32" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/icm.png" style="--h:21" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/icmyoung.png" style="--h:34" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/multiopticas.png" style="--h:29" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/royalbliss.png" style="--h:39" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/brooklynfitboxing.png" style="--h:29" alt="" decoding="async"></li><li class="brand-item"><img data-src="../brands/fluge.png" style="--h:25" alt="" decoding="async"></li></ul></li>
     </ul>
   </div>
   <p class="credits-note">Freelance <span class="sep">/</span> <span class="nw">OEO &amp; Parser</span> <span class="sep">/</span> <span class="nw">Trafalgar 13 Music House</span></p>
@@ -1541,8 +1543,14 @@ const whenNear = (sel, fn) => {
   }), { rootMargin: '600px 0px' });
   els.forEach(el => io.observe(el));
 };
-whenNear('.video-wrap[data-bg]', loadBg);
+(() => {
+  const covers = [...document.querySelectorAll('.video-wrap[data-bg]')];
+  if (covers[0]) loadBg(covers[0]);
+  const rest = () => covers.slice(1).forEach(loadBg);
+  if (document.readyState === 'complete') rest(); else window.addEventListener('load', rest);
+})();
 whenNear('.caratula-img[data-poster]', loadPoster);
+whenNear('img[data-src]', el => { if (el.dataset.src) { el.src = el.dataset.src; el.removeAttribute('data-src'); } });
 
 // Highlight the nav item of the section in view
 const navLinks = [...document.querySelectorAll('.nav-links a')];
@@ -1687,7 +1695,7 @@ document.querySelectorAll('#work').forEach(section => {
     b.setAttribute('aria-label', full);
     b.innerHTML = '<span class="ri-thumb"></span><span class="ri-text"><span class="ri-num">' + String(i + 1).padStart(2, '0') + '</span><span class="ri-title"></span></span>';
     b.querySelector('.ri-title').textContent = full.split(' · ')[0];
-    if (bg) b.querySelector('.ri-thumb').style.backgroundImage = "url('" + bg + "')";
+    if (bg) b.querySelector('.ri-thumb').style.backgroundImage = "url('" + bg.replace('stills/', 'stills/thumbs/') + "')";
     b.addEventListener('click', () => track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }));
     li.appendChild(b); list.appendChild(li);
     return b;
@@ -1901,5 +1909,21 @@ document.querySelectorAll('#work').forEach(section => {
 .video-wrap:has(iframe) { background: #000 !important; }
 .video-wrap iframe { inset: -2px !important; width: calc(100% + 4px) !important; height: calc(100% + 4px) !important; }
 </style>
+<script>
+/* Language switch: get the other language ready ahead of the click */
+(function () {
+  var a = document.querySelector('a.lang-switch'); if (!a) return;
+  var u = a.href;
+  if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+    var sr = document.createElement('script'); sr.type = 'speculationrules';
+    sr.textContent = JSON.stringify({ prefetch: [{ urls: [u], eagerness: 'eager' }], prerender: [{ urls: [u], eagerness: 'moderate' }] });
+    document.head.appendChild(sr); return;
+  }
+  var go = function () { fetch(u, { credentials: 'same-origin' }).catch(function () {}); };
+  var idle = function () { (window.requestIdleCallback || setTimeout)(go, 1000); };
+  if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+  a.addEventListener('pointerdown', go, { once: true });
+})();
+</script>
 </body>
 </html>

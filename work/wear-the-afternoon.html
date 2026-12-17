@@ -194,5 +194,21 @@ document.addEventListener('securitypolicyviolation', e => {
 .video-wrap:has(iframe) { background: #000 !important; }
 .video-wrap iframe { inset: -2px !important; width: calc(100% + 4px) !important; height: calc(100% + 4px) !important; }
 </style>
+<script>
+/* Language switch: get the other language ready ahead of the click */
+(function () {
+  var a = document.querySelector('a.lang-switch'); if (!a) return;
+  var u = a.href;
+  if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+    var sr = document.createElement('script'); sr.type = 'speculationrules';
+    sr.textContent = JSON.stringify({ prefetch: [{ urls: [u], eagerness: 'eager' }], prerender: [{ urls: [u], eagerness: 'moderate' }] });
+    document.head.appendChild(sr); return;
+  }
+  var go = function () { fetch(u, { credentials: 'same-origin' }).catch(function () {}); };
+  var idle = function () { (window.requestIdleCallback || setTimeout)(go, 1000); };
+  if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+  a.addEventListener('pointerdown', go, { once: true });
+})();
+</script>
 </body>
 </html>
